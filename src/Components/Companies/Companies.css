@@ -1,0 +1,73 @@
+.c-wrapper {
+  width: 100%;
+  padding: clamp(2rem, 5vw, 4rem) 0; /* Fluid padding based on screen size */
+}
+
+.c-container {
+  display: flex; /* Ensure flex is active */
+  justify-content: space-around; /* Better distribution for logos */
+  align-items: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem; /* Prevents logos from touching screen edges */
+}
+
+.c-container img {
+  width: 150px; 
+  height: auto;
+  object-fit: contain;
+  filter: grayscale(100%);
+  transition: all 300ms ease;
+  opacity: 0.6;
+}
+
+/* Hover effect */
+.c-container img:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+  cursor: pointer;
+  transform: scale(1.05); /* Subtle pop effect */
+}
+
+/* --- Responsive Layouts --- */
+
+/* Tablet Optimization (769px to 1024px) */
+@media (max-width: 1024px) {
+  .c-container {
+    gap: 2rem;
+  }
+  
+  .c-container img {
+    width: 120px; /* Mid-size for tablets */
+  }
+}
+
+/* Mobile & Small Tablets (768px and below) */
+@media (max-width: 768px) {
+  .c-container {
+    justify-content: center;
+    gap: 1.5rem; /* Tighter grouping for smaller screens */
+  }
+  
+  .c-container img {
+    width: 100px; /* Mobile standard size */
+    opacity: 0.8; /* Slightly higher visibility since mobile has no "hover" */
+  }
+}
+
+/* Extra Small Phones (480px and below) */
+@media (max-width: 480px) {
+  .c-container {
+    gap: 1rem;
+  }
+
+  .c-container img {
+    /* Set to 40% of container width to show roughly 2 logos per row */
+    width: 40%; 
+    max-width: 85px; 
+    filter: grayscale(0%); /* Remove grayscale on mobile as hover doesn't exist */
+    opacity: 1;
+  }
+}

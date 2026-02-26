@@ -1,0 +1,71 @@
+/* Base Container - Using Flexbox */
+.f-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap; /* Allows wrapping if content is too wide for small tablets */
+}
+
+/* Layout Sections */
+.f-left, .f-right, .f-menu {
+    display: flex;
+}
+
+.f-left { gap: 1rem; }
+.f-right { gap: 0.5rem; }
+
+.f-menu {
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    font-weight: 500;
+    flex-wrap: wrap; /* Prevents menu items from overlapping on small screens */
+}
+
+.f-menu span {
+    cursor: pointer;
+    transition: all 300ms ease;
+    white-space: nowrap; /* Keeps text on one line */
+}
+
+.f-menu span:hover {
+    color: var(--blue);
+}
+
+.copyright {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: rgba(128, 128, 128, 0.7);
+}
+
+/* --- Responsive Layout --- */
+
+/* Tablet Optimization (between 769px and 1024px) */
+@media (max-width: 1024px) {
+    .f-container {
+        padding: 0 2rem; /* Add side breathing room */
+    }
+}
+
+/* Mobile & Small Tablet (max-width: 768px) */
+@media (max-width: 768px) {
+    .f-container {
+        flex-direction: column;
+        gap: 2.5rem;
+        text-align: center;
+        align-items: center;
+    }
+
+    .f-right, .f-menu {
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Make menu items easier to tap on mobile */
+    .f-menu {
+        gap: 1rem 2rem; /* Vertical and horizontal gap */
+    }
+
+    .copyright {
+        margin-top: 1.5rem;
+    }
+}

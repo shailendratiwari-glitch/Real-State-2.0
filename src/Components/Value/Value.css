@@ -1,0 +1,142 @@
+/* Container & Layout */
+.v-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.v-container > div {
+    flex: 1;
+    width: 100%;
+}
+
+/* Left Side Image */
+.v-container .image-container {
+    width: 100%;
+    max-width: 30rem;
+    aspect-ratio: 30 / 35;
+    overflow: hidden;
+    border-radius: 15rem 15rem 0 0;
+    border: 8px solid rgba(232, 232, 232, 0.93);
+}
+
+.v-container .image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Right Side Content */
+.v-right {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Accordion Styling */
+.accordion {
+    margin-top: 20px;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.accordionItem {
+    background: white;
+    border: 0.8px solid rgba(128, 128, 128, 0.143);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 300ms ease;
+}
+
+.accordionItem.expanded {
+    box-shadow: var(--shadow);
+    border: 1px solid var(--blue);
+}
+
+.accordionButton {
+    background-color: white; /* Changed from #eee for a cleaner look */
+    color: var(--blue);
+    cursor: pointer;
+    padding: 1rem;
+    width: 100%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    outline: none;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: 0.4s;
+}
+
+.icon {
+    padding: 8px;
+    background: #eeeeff;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon svg {
+    fill: var(--blue);
+    width: 18px;
+    height: 18px;
+}
+
+/* --- Responsive Layout --- */
+
+/* Tablet (Under 1024px) */
+@media (max-width: 1024px) {
+    .v-container {
+        gap: 1.5rem;
+    }
+    
+    .v-container .image-container {
+        max-width: 25rem;
+    }
+}
+
+/* Mobile & Small Tablets (768px and below) */
+@media (max-width: 768px) {
+    .v-container {
+        flex-direction: column; /* Stack image on top of text */
+        padding: 1.5rem;
+        text-align: center;
+    }
+
+    .v-container .image-container {
+        width: 18rem; /* Smaller mobile size */
+        height: 22rem;
+        margin: 0 auto;
+    }
+
+    .accordionButton {
+        padding: 15px; /* Comfortable tap target */
+        font-size: 0.95rem;
+    }
+    
+    .v-right {
+        align-items: center;
+    }
+}
+
+/* Small Phones (480px and below) */
+@media (max-width: 480px) {
+    .v-container .image-container {
+        width: 100%;
+        max-width: 15rem;
+        height: 18rem;
+    }
+
+    .accordionButton {
+        gap: 0.5rem;
+    }
+}

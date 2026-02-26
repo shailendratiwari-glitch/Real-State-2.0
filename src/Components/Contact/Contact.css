@@ -1,0 +1,132 @@
+/* Base Layout */
+.c-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.c-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1; /* Allows the left side to grow/shrink */
+}
+
+/* Contact Cards Grid */
+.contactModes {
+    display: flex;
+    flex-direction: column;
+    margin-top: 2rem;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.row {
+    display: flex;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.mode {
+    flex: 1; /* Makes cards equal width in a row */
+    min-width: 250px; /* Prevents cards from getting too skinny */
+    padding: 1.5rem;
+    border: 1px solid rgba(128, 128, 128, 0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: all 400ms ease;
+    border-radius: 8px;
+    background: white;
+}
+
+.mode:hover {
+    transform: translateY(-5px); /* Better for performance than 'scale' */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.detail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+/* Right Side Image Styling */
+.c-right {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.c-right .image-container {
+    width: 100%;
+    max-width: 30rem; /* Keeps desktop size */
+    aspect-ratio: 30 / 35; /* Maintains the shape naturally */
+    overflow: hidden;
+    border-radius: 15rem 15rem 0 0;
+    border: 8px solid rgba(232, 232, 232, 0.93);
+}
+
+.c-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- Responsive Breakpoints --- */
+
+/* Tablet Optimization (Large Tablets/Small Laptops) */
+@media (max-width: 1100px) {
+    .c-container {
+        gap: 1.5rem;
+    }
+
+    .c-right .image-container {
+        max-width: 24rem; /* Scale down the image slightly */
+    }
+}
+
+/* Mobile & Tablet (768px and below) */
+@media (max-width: 768px) {
+    .c-container {
+        flex-direction: column-reverse; /* Put text/cards above image or image below */
+        text-align: center;
+        padding: 1rem;
+    }
+
+    .c-left {
+        align-items: center;
+    }
+
+    .row {
+        flex-direction: column; /* Stack cards vertically */
+    }
+
+    .mode {
+        width: 100%;
+        max-width: 400px; /* Don't let cards get too wide on mobile */
+    }
+
+    .c-right .image-container {
+        width: 18rem; /* Smaller decorative image on mobile */
+        height: 22rem;
+        border-width: 6px;
+    }
+}
+
+/* Small Phones (480px and below) */
+@media (max-width: 480px) {
+    .c-right .image-container {
+        width: 14rem;
+        height: 18rem;
+    }
+    
+    .mode .button {
+        padding: 12px; /* Bigger touch target */
+    }
+}

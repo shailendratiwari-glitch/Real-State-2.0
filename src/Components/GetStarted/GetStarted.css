@@ -1,0 +1,57 @@
+/* Container styling */
+.g-container .inner-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem; /* Reduced slightly for mobile flow */
+  background: #284ddb;
+  padding: 4rem 2rem; /* Increased vertical padding for impact */
+  border-radius: 20px;
+  border: 6px solid #5d77d6;
+  text-align: center;
+  box-shadow: 0px 20px 45px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 1200px; /* Prevents it from getting too wide on desktop */
+  margin: 0 auto;
+  box-sizing: border-box; /* Ensures padding doesn't break width */
+}
+
+/* Fluid Typography for Heading */
+.inner-container .primaryText {
+  color: white;
+  /* Scales between 1.8rem and 2.5rem based on screen width */
+  font-size: clamp(1.8rem, 5vw, 2.5rem); 
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.inner-container .secondaryText {
+  color: rgba(255, 255, 255, 0.8); /* Slightly higher opacity for readability */
+  line-height: 1.6;
+  max-width: 600px; /* Keeps text lines from getting too long/hard to read */
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+}
+
+/* Redesigned Button */
+.inner-container .button {
+  background: white;
+  padding: 1rem 2.5rem; /* Slightly larger for easier tapping */
+  border-radius: 50px;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+  display: inline-block; /* Ensures padding/transform works correctly */
+}
+
+.inner-container .button a {
+  color: #284ddb;
+  text-decoration: none;
+  display: block; /* Makes the whole button clickable, not just text */
+}
+
+/* --- Responsive Breakpoints --- */
+
+/* Tablet Optimization */
